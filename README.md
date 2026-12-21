@@ -30,11 +30,17 @@ The pipeline uses AWS Glue jobs to extract, transform, and organize the source d
 
 ## Repository Contents
 
-- `app.py` – Streamlit business analytics dashboard
-- `data/` – Data loading utilities for retrieving Gold Delta tables from S3
-- `.streamlit/` – Streamlit theme configuration and local secrets
-- `requirements.txt` – Python packages needed to run the app
-- `.gitignore` – Files and folders excluded from version control
+- `app.py` – Main Streamlit business analytics dashboard.
+- `data/` – Data loading utilities for retrieving Gold Delta tables from Amazon S3.
+- `pages/` – Additional Streamlit dashboard pages.
+- `.streamlit/` – Streamlit theme and application configuration. Local secrets are excluded from version control.
+- `glue_jobs/` – AWS Glue Python scripts for Bronze ingestion, Silver transformations, and Gold analytical processing.
+- `documentation/` – Data pipeline architecture and Gold Table Data Dictionary.
+- `diagrams/` – ETL workflow architecture diagram.
+- `images/` – Dashboard screenshots and visual documentation.
+- `requirements.txt` – Python packages required to run the dashboard.
+- `.gitignore` – Files and folders excluded from version control.
+- `README.md` – Project overview, technologies, pipeline summary, and documentation links.
 
 ## Data Documentation
 
