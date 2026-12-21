@@ -137,22 +137,71 @@
 | `total_lifetime_spend` | DECIMAL(38,2) | Total customer spend across available transaction history. |
 | `clv_segment` | STRING | Customer lifetime value classification: High, Medium, or Low. |
 | `recency_days` | INT | Number of days since the customer's most recent purchase. |
-| `frequency` | BIGINT | Number of distinct orders placed during the recent 12-month analysis period. |
-| `monetary_value` | DECIMAL(38,2) | Total order-item and associated option revenue during the recent 12-month analysis period. |
-| `rfm_segment` | STRING | Customer classification based on recency, frequency, and monetary value. |
+| `frequency` | BIGINT | Number of distinct orders during the recent 12-month analysis period. |
+| `monetary_value` | DECIMAL(38,2) | Total customer revenue during the recent 12-month analysis period. |
+| `rfm_segment` | STRING | Customer classification based on recency, frequency, and monetary scores. |
 | `churn_risk_indicator` | STRING | Recency-based classification of potential customer inactivity. |
+
+### Analysis Period
+
+Frequency and monetary value use an inclusive 12-month analysis period from February 21, 2023, through February 21, 2024. Lifetime spend reflects all eligible transaction history.
+
+### CLV Segmentation Rules
+
+CLV segments are assigned using the percentile rank of customers' total lifetime spend.
+
+| Segment | Assignment Rule | Interpretation |
+|---|---|---|
+| High | Percentile rank ≥ 0.75 | Customers in the upper lifetime-spend distribution. |
+| Medium | Percentile rank ≥ 0.25 and < 0.75 | Customers in the middle lifetime-spend distribution. |
+| Low | Percentile rank < 0.25 | Customers in the lower lifetime-spend distribution. |
+
+### RFM Scoring Methodology
+
+Recency, frequency, and monetary values are ranked independently using Spark's `percent_rank()` function. Each metric receives a score from 1 to 3 based on its relative percentile.
+
+| Metric | Score | Assignment Rule | Interpretation |
+|---|---:|---|---|
+| Recency | 1 | Percentile rank < 0.3333 | Less recent purchases. |
+| Recency | 2 | Percentile rank ≥ 0.3333 and < 0.6667 | Intermediate purchase recency. |
+| Recency | 3 | Percentile rank ≥ 0.6667 | More recent purchases. |
+| Frequency | 1 | Percentile rank < 0.3333 | Lower purchase frequency. |
+| Frequency | 2 | Percentile rank ≥ 0.3333 and < 0.6667 | Intermediate purchase frequency. |
+| Frequency | 3 | Percentile rank ≥ 0.6667 | Higher purchase frequency. |
+| Monetary | 1 | Percentile rank < 0.3333 | Lower monetary value. |
+| Monetary | 2 | Percentile rank ≥ 0.3333 and < 0.6667 | Intermediate monetary value. |
+| Monetary | 3 | Percentile rank ≥ 0.6667 | Higher monetary value. |
+
+**Scoring note:** Recency is ranked in descending order of days since the last purchase, so customers with fewer days since their last purchase receive higher recency scores. Frequency and monetary value are ranked in ascending order, so higher values receive higher scores.
+
+### RFM Segmentation Rules
+
+| Segment | Assignment Rule | Interpretation |
+|---|---|---|
+| Best Customers | Recency = 3, Frequency = 3, and Monetary = 3 | Recent, frequent, and high-spending customers. |
+| Loyal Customers | Frequency = 3, excluding Best Customers. | Frequent purchasers who do not meet all three Best Customer criteria. |
+| Potential Customers | Recency = 3 and Frequency = 1 or 2. | Recent customers with potential to purchase more frequently. |
+| At-Risk Customers | Recency = 1. | Customers who have not purchased recently. |
+| Other Customers | All remaining score combinations. | Customers who do not meet the preceding segment definitions. |
+
+### Churn Risk Classification
+
+Churn risk is assigned using the number of days since the customer's most recent purchase.
+
+| Risk Level | Assignment Rule | Interpretation |
+|---|---|---|
+| Low | Recency ≤ 30 days | Customers who purchased within the last 30 days. |
+| Medium | Recency > 30 and ≤ 60 days | Customers whose last purchase was 31–60 days ago. |
+| High | Recency > 60 days | Customers whose last purchase was more than 60 days ago. |
 
 ### Business Rules
 
 - Customers without a valid `user_id` are excluded.
 - Development application records (`Alltown Fresh - DEVELOPMENT`) are excluded.
-- Lifetime spend reflects all eligible transaction history.
-- Frequency and monetary value use an inclusive 12-month period from February 21, 2023, through February 21, 2024.
-- Frequency counts distinct orders within this period.
-- Monetary value sums order-item revenue and associated option revenue within this period.
-- CLV segments are based on customer lifetime spend.
-- RFM segments are derived from recency, frequency, and monetary value scores.
-- Churn risk is determined using recency and indicates potential inactivity, not confirmed churn.
+- CLV classification uses relative percentile ranks of total lifetime spend.
+- RFM scores use relative percentile ranks calculated independently for each metric.
+- RFM segment assignment follows the order of rules documented above.
+- Churn risk is determined using recency thresholds and indicates potential inactivity, not confirmed customer churn.
 
 ## Table: `location_analytics`
 
