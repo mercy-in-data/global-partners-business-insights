@@ -90,7 +90,7 @@ This approach ensures that analytical metrics are recalculated from the complete
 
 An AWS Glue Workflow coordinates the Bronze, Silver, and Gold jobs.
 
-![Global Partners ETL Workflow](diagrams/global-partners-etl-workflow.png)
+![Global Partners ETL Workflow](../diagrams/global-partners-etl-workflow.png)
 
 - Bronze extraction runs first.
 - The `order_items` Silver job runs before the `order_item_options` Silver job.
