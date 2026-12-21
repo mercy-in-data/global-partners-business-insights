@@ -19,7 +19,7 @@ Amazon RDS SQL Server → AWS Glue → S3 Bronze → S3 Silver → S3 Gold → S
 
 ## 2. Bronze – Raw Data Ingestion
 
-**Glue Job:** RDS-to-Bronze
+**Glue Job:** global-partners-bronze
 
 The Bronze job extracts all three source tables from RDS. Processing strategies differ based on the structure and reliability of each table's record identifiers.
 
@@ -66,7 +66,7 @@ The calendar is generated for January 1, 2020, through December 31, 2024. Calend
 
 ## 4. Gold – Analytical Processing
 
-**Glue Job:** Silver-to-Gold
+**Glue Job:** global-partners-gold
 
 The Gold job reads the complete Silver datasets, performs the required joins and aggregations, and rebuilds all seven analytical tables.
 
