@@ -40,10 +40,8 @@ The dashboard is deployed through Streamlit Community Cloud and retrieves its Go
 
 ## Dashboard Preview
 
-### Dashboard Overview
 ![Dashboard Screenshot 1](images/dashboard_1.png)
 
-### Revenue Trends
 ![Dashboard Screenshot 2](images/dashboard_2.png)
 
 ![Dashboard Screenshot 3](images/dashboard_3.png)
