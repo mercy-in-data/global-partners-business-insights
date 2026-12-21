@@ -38,7 +38,7 @@ The pipeline uses AWS Glue jobs to extract, transform, and organize the source d
 
 ## Data Documentation
 
-See the [Gold Table Data Dictionary](docs/gold-table-dictionary.md)
+See the [Gold Table Data Dictionary](documentation/gold-table-dictionary.md)
 for table schemas, field definitions, metric calculations, and data population rules.
 
 The dashboard is deployed through Streamlit Community Cloud and retrieves its Gold data directly from Amazon S3.
