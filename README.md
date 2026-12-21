@@ -37,3 +37,32 @@ The pipeline uses AWS Glue jobs to extract, transform, and organize the source d
 - `.gitignore` – Files and folders excluded from version control
 
 The dashboard is deployed through Streamlit Community Cloud and retrieves its Gold data directly from Amazon S3.
+
+## Dashboard Preview
+
+### Dashboard Overview
+![Dashboard Screenshot 1](images/dashboard_1.png)
+
+### Revenue Trends
+![Dashboard Screenshot 2](images/dashboard_2.png)
+
+![Dashboard Screenshot 3](images/dashboard_3.png)
+
+![Dashboard Screenshot 4](images/dashboard_4.png)
+
+![Dashboard Screenshot 5](images/dashboard_5.png)
+
+![Dashboard Screenshot 6](images/dashboard_6.png)
+
+![Dashboard Screenshot 7](images/dashboard_7.png)
+
+![Dashboard Screenshot 8](images/dashboard_8.png)
+
+![Dashboard Screenshot 9](images/dashboard_9.png)
+
+![Dashboard Screenshot 10](images/dashboard_10.png)
+
+![Dashboard Screenshot 11](images/dashboard_11.png)
+
+![Dashboard Screenshot 11](images/dashboard_12.png)
+
